@@ -1,7 +1,7 @@
 
 const CONFIG = {
   vaert: "Nisse (Daniel)",
-  sted: "Adresse kommer",
+  sted: "Nørregade 32, 8000 Aarhus",
   start: "2027-01-09T19:00:00",
   slut:  "2027-01-10T02:00:00",
 
