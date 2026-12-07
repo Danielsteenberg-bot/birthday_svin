@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Du er inviteret! 🎉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Svævende grimme billeder i baggrunden -->
+  <div id="floaters" aria-hidden="true"></div>
+
+  <main>
+    <!-- TRIN 1: Invitation -->
+    <section class="card step active" id="step-invite">
+      <div class="badge">30</div>
+      <p class="kicker">Tillykke, du er heldig!</p>
+      <h1>Du er inviteret til at fejre min <em>30 års</em> fødselsdag</h1>
+      <div class="when">
+        <div><span class="label">Dato</span><span class="value" id="date-text">Lørdag d. 9. januar</span></div>
+        <div><span class="label">Tid</span><span class="value">kl. 19:00</span></div>
+      </div>
+      <p class="question">Kommer du?</p>
+      <div class="buttons" id="button-zone">
+        <button class="btn yes" id="btn-yes">Ja, selvfølgelig! 🥳</button>
+        <button class="btn no" id="btn-no">Nej</button>
+      </div>
+      <p class="no-taunt" id="no-taunt"></p>
+    </section>
+
+    <!-- TRIN 2: Vælg dit navn -->
+    <section class="card step" id="step-names">
+      <p class="kicker">Fedt! 🎉</p>
+      <h2>Hvem er du?</h2>
+      <p class="sub">Klik på dit eget navn (ja, dit eget)</p>
+      <div class="names" id="names"></div>
+    </section>
+
+    <!-- TRIN 3: Kalender -->
+    <section class="card step" id="step-calendar">
+      <p class="kicker">Du er tilmeldt, <span id="guest-name"></span>!</p>
+      <h2>Sæt det i kalenderen</h2>
+      <p class="sub">Så har du ingen undskyldning for at glemme det. Der er påmindelser med en uge før, dagen før og 3 timer før.</p>
+      <div class="buttons stack">
+        <button class="btn yes" id="btn-ics">📅 Tilføj til kalender (iPhone, Outlook, Mac)</button>
+        <a class="btn ghost" id="btn-google" target="_blank" rel="noopener">Google Kalender</a>
+      </div>
+      <button class="link" id="btn-to-gift">Videre →</button>
+    </section>
+
+    <!-- TRIN 4: Gave -->
+    <section class="card step" id="step-gift">
+      <p class="kicker">Sidste ting</p>
+      <h2>Hvad med gave?</h2>
+      <div class="buttons">
+        <button class="btn yes" id="btn-gift">🎁 Hvad skal jeg give?</button>
+      </div>
+    </section>
+
+    <!-- TRIN 5: Færdig -->
+    <section class="card step" id="step-done">
+      <div class="badge">✓</div>
+      <h2>Så er du klar!</h2>
+      <p class="sub">Det er gave nok, at du kommer 💛 Har du alligevel lyst, så tag bare noget med, som du synes er noget for mig.</p>
+      <p class="sync-note" id="done-sync" hidden></p>
+      <p class="sub small">Imens kan du nyde nogle af mine mindre heldige øjeblikke nedenfor 👇</p>
+    </section>
+
+    <section class="card step" id="step-back">
+      <div class="badge">✓</div>
+      <p class="kicker">Velkommen tilbage</p>
+      <h2>Du er allerede tilmeldt, <em id="back-name"></em>!</h2>
+      <div class="when">
+        <div><span class="label">Dato</span><span class="value">Lørdag d. 9. januar</span></div>
+        <div><span class="label">Tid</span><span class="value">kl. 19:00</span></div>
+      </div>
+      <p class="sub">Og husk: det er gave nok, at du kommer 💛</p>
+      <p class="sync-note" id="back-sync" hidden></p>
+      <div class="buttons stack">
+        <button class="btn yes" id="btn-back-cal">📅 Sæt det i kalenderen</button>
+      </div>
+      <button class="link" id="btn-not-me">Er du ikke <span id="not-me-name"></span>? Tilmeld en anden</button>
+    </section>
+
+    <section class="card step" id="step-admin">
+      <p class="kicker">Kun for værten 🤫</p>
+      <h2>Hvem kommer?</h2>
+      <form class="admin-form" id="admin-form">
+        <input id="admin-code" type="password" placeholder="Admin-kode" aria-label="Admin-kode" autocomplete="current-password">
+        <button class="btn yes" id="admin-submit" type="submit">Vis</button>
+      </form>
+      <p class="sub small" id="admin-status"></p>
+      <div class="when" id="admin-stats" hidden></div>
+      <ul class="admin-list" id="admin-list"></ul>
+    </section>
+  </main>
+
+  <!-- Galleri med grimme billeder -->
+  <section class="gallery-wrap">
+    <h2 class="gallery-title">Mine mest <em>ugunstige</em> øjeblikke</h2>
+    <p class="gallery-sub">30 år i fuld uskønhed. Større bliver de heldigvis ikke 🙈</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+
+  <canvas id="confetti"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
