@@ -38,6 +38,16 @@
       <div class="names" id="names"></div>
     </section>
 
+    <section class="card step" id="step-sleep">
+      <p class="kicker">Tak, <span id="sleep-name"></span>! 🎉</p>
+      <h2>Skal du bruge en soveplads?</h2>
+      <p class="sub">Så ved jeg, hvor mange madrasser jeg skal finde frem.</p>
+      <div class="buttons">
+        <button class="btn yes" id="btn-sleep-yes">🛏️ Ja tak</button>
+        <button class="btn ghost" id="btn-sleep-no">Nej, jeg tager hjem</button>
+      </div>
+    </section>
+
     <!-- TRIN 3: Kalender -->
     <section class="card step" id="step-calendar">
       <p class="kicker">Du er tilmeldt, <span id="guest-name"></span>!</p>
@@ -77,9 +87,11 @@
         <div><span class="label">Tid</span><span class="value">kl. 19:00</span></div>
       </div>
       <p class="sub">Og husk: det er gave nok, at du kommer 💛</p>
+      <p class="sub small" id="back-sleep"></p>
       <p class="sync-note" id="back-sync" hidden></p>
       <div class="buttons stack">
         <button class="btn yes" id="btn-back-cal">📅 Sæt det i kalenderen</button>
+        <button class="btn ghost" id="btn-back-sleep">🛏️ Skift svar om soveplads</button>
       </div>
       <button class="link" id="btn-not-me">Er du ikke <span id="not-me-name"></span>? Tilmeld en anden</button>
     </section>

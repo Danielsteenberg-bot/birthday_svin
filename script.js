@@ -59,6 +59,7 @@ function showStep(id) {
 }
 
 let guest = null;
+let efterSoveplads = "#step-calendar";
 
 const taunts = [
   "Hov, den knap virker vist ikke 🤔",
@@ -133,12 +134,28 @@ function pickName(navn) {
   setGuest(navn);
   syncGuest(navn);
   confetti(80);
-  showStep("#step-calendar");
+  efterSoveplads = "#step-calendar";
+  showStep("#step-sleep");
 }
+
+function answerSleep(svar) {
+  updateSignup(guest, { soveplads: svar });
+  const sendt = syncGuest(guest);
+  if (efterSoveplads === "#step-back") {
+    renderBackSleep(guest);
+    $("#back-sync").hidden = true;
+    sendt.then((ok) => showSyncNote("#back-sync", ok));
+  }
+  showStep(efterSoveplads);
+}
+
+$("#btn-sleep-yes").addEventListener("click", () => answerSleep(true));
+$("#btn-sleep-no").addEventListener("click", () => answerSleep(false));
 
 function setGuest(navn) {
   guest = navn;
   $("#guest-name").textContent = navn;
+  $("#sleep-name").textContent = navn;
   $("#btn-google").href = googleCalUrl();
 }
 
@@ -161,7 +178,7 @@ async function sendGuest(navn) {
     const res = await fetch(CONFIG.sheetUrl, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ navn }),
+      body: JSON.stringify({ navn, soveplads: d.soveplads }),
     });
     const result = await res.json();
     if (!result.ok) throw new Error(result.fejl);
@@ -250,11 +267,26 @@ function showWelcomeBack(navn) {
   $("#back-name").textContent = navn;
   $("#not-me-name").textContent = navn;
   $("#back-sync").hidden = true;
+  renderBackSleep(navn);
   confetti(60);
   showStep("#step-back");
 }
 
+function renderBackSleep(navn) {
+  const svar = loadSignups()[navn]?.soveplads;
+  $("#back-sleep").textContent =
+    svar === true ? "🛏️ Du har bedt om en soveplads."
+    : svar === false ? "Du har sagt nej tak til en soveplads."
+    : "Du har ikke svaret på, om du skal bruge en soveplads.";
+  $("#btn-back-sleep").textContent =
+    svar == null ? "🛏️ Svar om soveplads" : "🛏️ Skift svar om soveplads";
+}
+
 $("#btn-back-cal").addEventListener("click", () => showStep("#step-calendar"));
+$("#btn-back-sleep").addEventListener("click", () => {
+  efterSoveplads = "#step-back";
+  showStep("#step-sleep");
+});
 $("#btn-not-me").addEventListener("click", () => {
   renderNames();
   showStep("#step-names");
@@ -269,7 +301,7 @@ function openAdmin() {
       "sheetUrl er ikke udfyldt i CONFIG endnu, så du ser kun tilmeldinger gemt i denne browser.";
     const lokale = Object.entries(loadSignups())
       .filter(([, d]) => d.tilmeldt)
-      .map(([navn]) => ({ navn, kommer: true }));
+      .map(([navn, d]) => ({ navn, kommer: true, soveplads: d.soveplads ?? null }));
     renderAdmin(lokale);
     return;
   }
@@ -330,12 +362,14 @@ function renderAdmin(rows) {
 
   const kommer = liste.filter((x) => x.s === "kommer").length;
   const mangler = liste.filter((x) => x.s === "mangler").length;
+  const sover = liste.filter((x) => x.s === "kommer" && x.r.soveplads === true).length;
 
   const stats = $("#admin-stats");
   stats.replaceChildren(
     ...[
       ["Kommer", `${kommer} af ${navne.length}`],
       ["Mangler svar", mangler],
+      ["Soveplads", sover],
     ].map(([label, value]) => {
       const box = el("div");
       box.append(el("span", "label", label), el("span", "value", String(value)));
@@ -345,13 +379,16 @@ function renderAdmin(rows) {
   stats.hidden = false;
 
   $("#admin-list").replaceChildren(
-    ...liste.map(({ navn, s }) => {
+    ...liste.map(({ navn, r, s }) => {
       const li = el("li", s === "kommer" ? "" : "missing");
-      const chip =
+      const chips = el("span", "chips");
+      chips.append(
         s === "kommer" ? el("span", "chip yes", "Kommer ✓")
         : s === "afbud" ? el("span", "chip", "Kommer ikke")
-        : el("span", "chip", "Har ikke svaret");
-      li.append(el("span", "who", navn), chip);
+        : el("span", "chip", "Har ikke svaret")
+      );
+      if (s === "kommer" && r.soveplads === true) chips.append(el("span", "chip sleep", "🛏️ Soveplads"));
+      li.append(el("span", "who", navn), chips);
       return li;
     })
   );

@@ -207,6 +207,7 @@ h1 em, h2 em {
   border: 2px solid var(--ink); border-radius: 999px; background: var(--cream);
 }
 .chip.yes { background: var(--sage); }
+.chip.sleep { background: var(--yellow); }
 
 @media (max-width: 480px) {
   .card { padding: 46px 22px 32px; box-shadow: 6px 6px 0 var(--sage-dark); }
