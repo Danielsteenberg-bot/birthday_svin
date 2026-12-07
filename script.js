@@ -14,9 +14,9 @@ const CONFIG = {
   ],
 
   billeder: [
-    { fil: "billeder/fødselsdags_billede_1.jpg", tekst: "Konfirmationen, 2010" },
-    { fil: "billeder/fødselsdags_billede_2.jpg", tekst: "Den der frisure…" },
-    { fil: "billeder/fødselsdags_billede_3.jpg", tekst: "Kl. 04:12, Roskilde" },
+    { fil: "billeder/fødselsdags_billede_1.jpg", tekst: "Konfirmationen, 2026" },
+    { fil: "billeder/fødselsdags_billede_2.jpg", tekst: "Mig og Bae" },
+    { fil: "billeder/fødselsdags_billede_3.jpg", tekst: "Ses på grillen" },
     { fil: "billeder/fødselsdags_billede_4.jpg", tekst: "Skolefoto, 3. klasse" },
     { fil: "billeder/fødselsdags_billede_5.jpg", tekst: "Ingen kommentarer" },
     { fil: "billeder/fødselsdags_billede_6.jpg", tekst: "Tænkte at det klædte mig" },
