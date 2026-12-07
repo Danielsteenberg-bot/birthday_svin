@@ -10,7 +10,7 @@ const CONFIG = {
   gaester: [
     "Mille", "Bob", "TC", "Simon", "Haakan", "Lars",
     "Alexander", "Smif", "Seb Juan", "Dorte", "Tine", "Jonas", "Peace Lion", "Oste",
-    "No", "Peter", "Karen", "August", "Lars (Arbejde)", "Thomas", "Jonse"
+    "No", "Peter", "Karen", "August", "Lars (Arbejde)", "Thomas", "Jonse", "Thomas"
   ],
 
   billeder: [
