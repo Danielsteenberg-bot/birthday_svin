@@ -5,7 +5,7 @@ const CONFIG = {
   start: "2027-01-09T19:00:00",
   slut:  "2027-01-10T02:00:00",
 
-  sheetUrl: "",
+  sheetUrl: "https://script.google.com/macros/s/AKfycbw1o9a_vYHP8piI9UdG2UZVtzLlIh3s0DB0MgoHjndZ4C3vbN5wzvYGNHhJrcf3Kt8I/exec",
 
   gaester: [
     "Mille", "Bob", "TC", "Simon", "Haakan", "Lars",
@@ -67,7 +67,6 @@ const taunts = [
   "Nej er ikke en mulighed 🙃",
   "Den er hurtigere end dig",
   "Du ved godt hvad du skal trykke på 👉",
-  "Der er gratis mad!",
   "Ja-knappen savner dig",
 ];
 const noTexts = ["Nej", "Måske nej?", "Nej…?", "Øhh", "Ikke denne", "Nope", "🙈"];
